@@ -59,3 +59,43 @@
     双指针一个个判断是否相等 唯一需要注意的是若判断到一半不相等 要返回最开始判断重新进行判断
 
 #题26 做题目要严谨一点 判断返回值是否符合要求 这题目就是双指针进行数组内元素替代
+
+#题643 滑动窗口类型的题目
+ 虽然可以暴力求解 一个个算出来 但只适合小数据 节省运算时间 应运用滑动窗口
+ double findMaxAverage(vector<int>& nums, int k) {
+        int n = nums.size();
+        double sum = 0;
+        for(int i = 0; i < k; i++){
+            sum += nums[i];
+        }
+        double maxSum = sum;
+        for(int i = k; i < n; i++){
+            sum = sum - nums[i - k] + nums[i];
+            if(sum > maxSum){
+                maxSum = sum;
+            }
+        }
+        return maxSum / k;
+    }
+#题三 
+    移动窗口的解题思路
+    int lengthOfLongestSubstring(string s) {
+        std::string str0;  #字符串初始化
+        int max=0;
+        int maxSum=0;
+        for(int i=0;i<s.size();++i){
+            if(str0.find(s[i])==string::npos){  #寻找子串在字符串中的位置 找到返回未找到返回string::npos
+                str0.append(1,s[i]);            #在末尾添加字符  s.push_back('!');  直接进行加等也可以 
+            }
+            else{
+                if(str0.size()>max) {
+                    max=str0.size();
+                }
+                str0=str0.substr(str0.find(s[i])+1); 截断到重复字符的下一位
+                str0.append(1,s[i]);
+            }
+        }
+        if(str0.size()>max) {
+                    max=str0.size();
+                }
+        return max;
