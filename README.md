@@ -99,3 +99,63 @@
                     max=str0.size();
                 }
         return max;
+
+题56 合并区间
+    #解题过程中出现的问题是运用for循环 如果上次循环中删除了一个元素 i++ 会导致上个数列没有再次与下个数列进行比较 跳过了一个数列 所以这题目要运用while循环
+class Solution {
+public:
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        sort(intervals.begin(), intervals.end());  #排序 从数组intervals的begin 到结束直接排序
+        int i = 0;
+        while(i < (int)intervals.size()-1)
+        {
+            if(intervals[i][1] >= intervals[i+1][0])
+            {
+                intervals[i][1] = max(intervals[i][1], intervals[i+1][1]);
+                intervals.erase(intervals.begin()+i+1);  #删除序号i+1的元素
+            }
+            else
+            {
+                i++;
+            }
+        }
+        return intervals;
+    }
+};
+
+    #这里的另一个思路 是开辟新的动态数组 性能会更优一点
+class Solution {
+public:
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        vector<vector<int>> res;
+        if(intervals.empty()) return res;
+        sort(intervals.begin(), intervals.end());
+
+        res.push_back(intervals[0]);    #(将intervals的第零个元素拷贝到res中)
+        for(int i = 1; i < intervals.size(); i++)
+        {
+            auto& last = res.back();    #提取res的最后一个元素
+            if(last[1] >= intervals[i][0])
+            {
+                last[1] = max(last[1], intervals[i][1]);
+            }
+            else
+            {
+                res.push_back(intervals[i]);
+            }
+        }
+        return res;
+    }
+};
+
+函数	                功能
+push_back(x)	    尾部添加元素 x
+pop_back()	        删除尾部元素，无返回
+back()          	获取尾部元素引用
+front()	            获取头部元素引用
+insert(pos,x)	    pos 位置插入 x
+erase(pos)	        删除 pos 处元素
+size()	            元素数量
+empty()	            判断是否为空
+clear()	            清空所有元素
+emplace_back(...)	尾部原地构造，替代 push_back，性能更好
